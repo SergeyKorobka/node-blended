@@ -9,6 +9,7 @@ import { notFoundHandler } from './middleware/notFoundHandler.js';
 import { logger } from './middleware/logger.js';
 import productsRoutes from './routes/productsRoutes.js';
 import authRoutes from './routes/authRoutes.js';
+import userRoutes from './routes/userRoutes.js';
 import { errors } from 'celebrate';
 // import createHttpError from 'http-errors';
 
@@ -22,6 +23,7 @@ app.use(logger);
 
 app.use(productsRoutes);
 app.use(authRoutes);
+app.use(userRoutes);
 
 // app.get('/test-error', (req, res) => {
 //   throw new Error('Simulated server error');

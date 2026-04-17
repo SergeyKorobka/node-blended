@@ -20,6 +20,11 @@ const userSchema = new Schema(
       minLength: 8,
       trim: true,
     },
+
+    avatar: {
+      type: String,
+      required: true,
+    },
   },
   {
     timestamps: true,
@@ -38,6 +43,10 @@ const userSchema = new Schema(
 //     this.username = this.email;
 //   }
 // });
+
+userSchema.pre('save', function () {
+  this.avatar = 'https://ac.goit.global/fullstack/react/default-avatar.jpg';
+});
 
 userSchema.methods.toJSON = function () {
   const obj = this.toObject();
