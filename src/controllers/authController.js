@@ -2,16 +2,17 @@ import createHttpError from 'http-errors';
 import { User } from '../models/user.js';
 import bcrypt from 'bcrypt';
 import jwt from 'jsonwebtoken';
-import handlebars from 'handlebars';
+// import handlebars from 'handlebars';
 import {
   clearSessionCookies,
   createSession,
   setSessionCookies,
 } from '../services/auth.js';
 import { Session } from '../models/session.js';
-import path from 'node:path';
-import fs from 'node:fs/promises';
+// import path from 'node:path';
+// import fs from 'node:fs/promises';
 import { sendEmail } from '../utils/sendMail.js';
+import { createTemplates } from '../utils/createTemplates.js';
 
 export const registerUser = async (req, res) => {
   const { name, email, password } = req.body;
@@ -111,11 +112,16 @@ export const requestResetEmail = async (req, res) => {
 
   const frontendLink = `${process.env.FRONTEND_DOMAIN}/reset-password?token=${resetToken}`;
 
-  const templatePath = path.resolve('src/templates/reset-password-email.html');
-  const templateSource = await fs.readFile(templatePath, 'utf-8');
-  const template = handlebars.compile(templateSource);
-  const html = template({
-    name: user.username,
+  // const templatePath = path.resolve('src/templates/reset-password-email.html');
+  // const templateSource = await fs.readFile(templatePath, 'utf-8');
+  // const template = handlebars.compile(templateSource);
+  // const html = template({
+  //   name: user.name,
+  //   link: frontendLink,
+  // });
+
+  const html = await createTemplates('reset-password-email', {
+    name: user.name,
     link: frontendLink,
   });
 
